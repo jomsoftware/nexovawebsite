@@ -177,7 +177,7 @@ final class SiteController
             'description' => $titles[$page] . ' for the Nexova website.',
             'canonical' => $this->baseUrl() . '/' . $page,
         ]);
-        return $this->view->render($res, 'legal.twig', $data + ['contact_href' => '/#contact', 'body_class' => 'page-plain', 'page' => $page, 'doc' => ['title' => $titles[$page]], 'updated' => '16 October 2026']);
+        return $this->view->render($res, 'legal.twig', $data + ['contact_href' => '/#contact', 'body_class' => 'page-plain', 'page' => $page, 'doc' => ['title' => $titles[$page]], 'updated' => '4 December 2026']);
     }
 
     public function sitemap(Request $req, Response $res): Response
