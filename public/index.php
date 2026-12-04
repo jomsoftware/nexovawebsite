@@ -63,7 +63,16 @@ if (($_ENV['REDIRECT_TO_SITE_URL'] ?? '') === '1' && !empty($_ENV['SITE_URL'])) 
         return $handler->handle($req);
     });
 }
-$app->addErrorMiddleware(($_ENV['APP_ENV'] ?? 'production') === 'local', true, true);
+// Keep platform hostnames (*.railway.app) out of search results; SITE_URL is the canonical host.
+$app->add(function ($req, $handler) {
+    $res = $handler->handle($req);
+    $host = strtolower($req->getHeaderLine('X-Forwarded-Host') ?: $req->getUri()->getHost());
+    return str_ends_with($host, '.railway.app') ? $res->withHeader('X-Robots-Tag', 'noindex') : $res;
+});
+$errors = $app->addErrorMiddleware(($_ENV['APP_ENV'] ?? 'production') === 'local', true, true);
+$errors->setErrorHandler(Slim\Exception\HttpNotFoundException::class, function ($req) use ($container, $responseFactory) {
+    return $container->get(App\Controllers\SiteController::class)->notFound($req, $responseFactory->createResponse(404));
+});
 
 $app->get('/', [App\Controllers\SiteController::class, 'home']);
 $app->get('/industries/{slug:[a-z0-9-]+}', [App\Controllers\SiteController::class, 'industry']);

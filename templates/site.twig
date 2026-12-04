@@ -1,99 +1,106 @@
 {% extends 'base.twig' %}
 {% block main %}
-  <section class="phero">
-    <img src="/assets/photos/energy-power.jpg" width="1600" height="900" alt="" fetchpriority="high">
-    <div class="wrap">
-      <h1>{{ (s.hero_title ~ ' ' ~ s.hero_accent)|trim }}.</h1>
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="scene" data-scene="dawn" aria-hidden="true"></canvas>
+    <div class="wrap hero-copy">
+      <h1 id="hero-title">{{ (s.hero_title ~ ' ' ~ s.hero_accent)|trim }}.</h1>
       {% if s.hero_scope %}<p class="scope">{{ s.hero_scope }}</p>{% endif %}
       <p class="lede">{{ s.hero_lede }}</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="#contact">Tell us your problem</a>
-        <a class="btn btn-outline" href="#industries">Find your industry</a>
+        <a class="btn btn-sun" href="#contact">Tell us your problem</a>
+        <a class="btn btn-ghost" href="#industries">Find your industry</a>
       </div>
-      <p class="checks"><span>{{ s.hero_check1 }}</span><span>{{ s.hero_check2 }}</span><span>{{ s.hero_check3 }}</span></p>
+      <ul class="checks"><li>{{ s.hero_check1 }}</li><li>{{ s.hero_check2 }}</li><li>{{ s.hero_check3 }}</li></ul>
     </div>
   </section>
 
-  <section id="industries">
+  <section id="industries" class="inds" aria-labelledby="ind-title">
     <div class="wrap">
       <div class="head">
-        <h2>{{ s.industries_title }}</h2>
+        <h2 id="ind-title">{{ s.industries_title }}</h2>
         <p>{{ s.industries_lede }}</p>
       </div>
-      <ul class="ptiles">
+      <ul class="ind-list" data-industries>
         {% for i in industries %}
-        <li class="ptile"><a href="/industries/{{ i.slug }}">
-          <img src="/assets/photos/{{ i.slug }}.jpg" width="1600" height="900" alt="" loading="lazy">
-          <span class="pt-name">{{ i.title }}</span>
-          <span class="pt-text">{{ i.outcome }}</span>
-        </a></li>
+        <li class="ind{{ loop.first ? ' on' }}" data-slug="{{ i.slug }}">
+          <h3><a class="ind-tab" href="/industries/{{ i.slug }}">{{ i.title }}</a></h3>
+          <div class="ind-body">
+            <div><p class="k">What slows it down</p><p>{{ i.body }}</p></div>
+            <div><p class="k">What changes</p><p class="outcome">{{ i.outcome }}</p></div>
+            <p class="ind-go"><a class="btn btn-ghost" href="/industries/{{ i.slug }}">{{ i.title }} applications</a></p>
+          </div>
+        </li>
         {% endfor %}
       </ul>
       <p class="ind-more">Don't see your industry? <a href="#contact">Tell us how your work runs</a> and we will tell you honestly whether we can help.</p>
     </div>
   </section>
 
-  <section id="capabilities" class="caps">
+  <section id="capabilities" class="caps" aria-labelledby="caps-title">
     <div class="wrap">
       <div class="head">
-        <h2>{{ s.caps_title }}</h2>
+        <h2 id="caps-title">{{ s.caps_title }}</h2>
         <p>{{ s.caps_lede }}</p>
       </div>
-      <div class="caps-grid">
-        <article id="digital-twin">
-          <img src="/assets/photos/digital-twin.jpg" width="1600" height="900" alt="Pipes, tanks and walkways of an industrial plant" loading="lazy">
+      <article id="digital-twin" class="cap cap-twin">
+        <div class="twin-wrap">
+          <canvas class="scene" data-scene="twin" data-industry="energy-power" role="img" aria-label="Animated model of an industrial site with a sensor on each building"></canvas>
+        </div>
+        <div class="cap-text">
           <h3>{{ s.twin_title }}</h3>
           <p>{{ s.twin_body }}</p>
-          <p class="f-outcome">{{ s.twin_outcome }}</p>
-        </article>
-        <article id="digital-transformation">
-          <img src="/assets/photos/digital-transformation.jpg" width="1600" height="900" alt="Two colleagues reviewing a data dashboard on a laptop" loading="lazy">
+          <p class="outcome">{{ s.twin_outcome }}</p>
+          <p class="fine">Illustrative model, not client data.</p>
+        </div>
+      </article>
+      <article id="digital-transformation" class="cap">
+        <img src="/assets/photos/digital-transformation.jpg" srcset="/assets/photos/digital-transformation-800.jpg 800w, /assets/photos/digital-transformation.jpg 1600w" sizes="(max-width: 860px) 100vw, 45vw" width="1600" height="900" alt="Two colleagues reviewing a data dashboard on a laptop" loading="lazy" decoding="async">
+        <div class="cap-text">
           <h3>{{ s.dt_title }}</h3>
           <p>{{ s.dt_body }}</p>
-          <p class="f-outcome">{{ s.dt_outcome }}</p>
-        </article>
-      </div>
+          <p class="outcome">{{ s.dt_outcome }}</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="ai" class="ai">
+  <section id="ai" class="ai" aria-labelledby="ai-title">
     <div class="wrap">
       <div class="head">
-        <h2>{{ s.ai_title }}</h2>
+        <h2 id="ai-title">{{ s.ai_title }}</h2>
         <p>{{ s.ai_lede }}</p>
       </div>
-      <div class="ai-list">
+      <div class="ai-grid">
         {% for a in ai %}
-        <article class="ai-row" id="{{ a.slug }}">
-          {% if a.image %}<img src="{{ a.image }}" width="800" height="450" alt="Diagram of {{ a.title|lower }}" loading="lazy">{% endif %}
-          <div>
-            <h3>{{ a.title }}</h3>
-            <p>{{ a.body }}</p>
-            <p class="f-outcome">{{ a.outcome }}</p>
-          </div>
+        <article id="{{ a.slug }}">
+          {% if a.image %}<img src="{{ a.image }}" width="800" height="450" alt="Diagram of {{ a.title|lower }}" loading="lazy" decoding="async">{% endif %}
+          <h3>{{ a.title }}</h3>
+          <p>{{ a.body }}</p>
+          <p class="outcome">{{ a.outcome }}</p>
         </article>
         {% endfor %}
       </div>
     </div>
   </section>
 
-  <section id="process" class="process">
+  <section id="process" class="process" aria-labelledby="process-title">
     <div class="wrap">
       <div class="head">
-        <h2>{{ s.process_title }}</h2>
+        <h2 id="process-title">{{ s.process_title }}</h2>
         <p>{{ s.process_lede }}</p>
       </div>
+      <div class="rail" aria-hidden="true"><i data-rail></i></div>
       <ol class="steps">
-        {% for st in steps %}<li class="step"><span class="step-num">{{ loop.index }}</span><h3>{{ st.title }}</h3><p>{{ st.body }}</p><p class="out">{{ st.deliverable }}</p></li>
+        {% for st in steps %}<li><span class="num">{{ loop.index }}</span><h3>{{ st.title }}</h3><p>{{ st.body }}</p><p class="out">{{ st.deliverable }}</p></li>
         {% endfor %}
       </ol>
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap about">
-      <h2>{{ s.about_title }}</h2>
-      <p class="about-text">{{ s.about_lede }}</p>
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">{{ s.about_title }}</h2>
+      <p class="pull">{{ s.about_lede }}</p>
     </div>
   </section>
 

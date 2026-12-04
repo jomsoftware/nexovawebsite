@@ -1,5 +1,5 @@
 public/assets/og.jpg: "A field of solar panels with mountains in the background" by Quang Nguyen Vinh, Unsplash (Unsplash License, free for commercial use, attribution not required). https://unsplash.com/photos/r77F8p2SCn4
-public/assets/fonts/*.woff2: Lexend and Source Sans 3, SIL Open Font License 1.1, via Google Fonts.
+public/assets/fonts/*.woff2: Sora and Inter, SIL Open Font License 1.1, via Google Fonts.
 public/assets/photos/*.jpg, all Unsplash License:
   energy-power: Quang Nguyen Vinh (r77F8p2SCn4); local-government: Unsplash aerial town photo (Tri_u7qeqGw);
   healthcare-clinics: Jonathan Borba (hl6uG9cHW5A); retail-distribution: Zhen Yao (10_x8zmEAz0);
