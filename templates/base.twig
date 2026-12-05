@@ -4,8 +4,8 @@
 <meta name="description" content="{{ seo.description }}">
 <link rel="canonical" href="{{ seo.canonical }}">
 <meta name="robots" content="{{ seo.robots|default('index,follow,max-image-preview:large,max-snippet:-1') }}">
-<meta name="theme-color" content="#040b17">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f6f5ef">
+<meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 <link rel="alternate" hreflang="en-PH" href="{{ seo.canonical }}">
 <link rel="alternate" hreflang="x-default" href="{{ seo.canonical }}">
@@ -26,68 +26,37 @@
 <meta name="twitter:image:alt" content="{{ seo.og_alt }}">
 <link rel="icon" href="/assets/logo.png">
 <link rel="apple-touch-icon" href="/assets/logo.png">
-<link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-{% if seo.preload_image is defined and seo.preload_image %}<link rel="preload" href="{{ seo.preload_image }}" as="image" fetchpriority="high"{% if seo.preload_srcset %} imagesrcset="{{ seo.preload_srcset }}" imagesizes="100vw"{% endif %}>
-{% endif %}<link rel="stylesheet" href="/assets/site.css?v={{ asset_v }}">
+<link rel="stylesheet" href="/assets/site.css?v={{ asset_v }}">
 <script>document.documentElement.classList.add('js')</script>
 {% for j in seo.jsonld %}<script type="application/ld+json">{{ j|raw }}</script>
 {% endfor %}</head><body class="{{ body_class|default('') }}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header" data-header>
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Nexova home">
-      <img src="/assets/logo.png" width="1112" height="172" alt="Nexova">
-    </a>
-    <nav class="menu" aria-label="Main">
-      <ul>
-        <li><a href="/#industries">Industries</a></li>
-        <li><a href="/#capabilities">Digital twins</a></li>
-        <li><a href="/#ai">AI services</a></li>
-        <li><a href="/#process">How we help</a></li>
-        <li><a href="/#about">About</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-sun hide-sm" href="{{ contact_href|default('#contact') }}">Tell us your problem</a>
-    <details class="mnav">
-      <summary>Menu</summary>
-      <nav aria-label="Mobile">
-        <ul>
-          <li><a href="/#industries">Industries</a></li>
-          {% for x in industries %}<li class="sub"><a href="/industries/{{ x.slug }}">{{ x.title }}</a></li>{% endfor %}
-          <li><a href="/#capabilities">Digital twins</a></li>
-          <li><a href="/#ai">AI services</a></li>
-          <li><a href="/#process">How we help</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a class="btn btn-sun" href="{{ contact_href|default('#contact') }}">Tell us your problem</a></li>
-        </ul>
-      </nav>
-    </details>
-  </div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <a href="/" aria-label="Nexova home"><img src="/assets/logo.png" width="1112" height="172" alt="Nexova"></a>
+  <nav aria-label="Main">
+    <a href="/#approach">Approach</a>
+    <a href="/#capabilities">Capabilities</a>
+    <a href="/#lab">Experience</a>
+    <a href="/#work">Work</a>
+    <a href="/#industries">Industries</a>
+    <a href="/#about">About</a>
+  </nav>
+  <a class="cta" href="{{ contact_href|default('#contact') }}">Let's talk <span aria-hidden="true">↗</span></a>
 </header>
 
 <main id="main">
 {% block main %}{% endblock %}
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="fgrid">
-      <div><img src="/assets/logo.png" width="1112" height="172" alt="Nexova" loading="lazy"><p class="tag">Applications built for the industries that keep the Philippines running.</p></div>
-      <nav aria-label="Industries"><h2>Industries</h2><ul>{% for x in industries %}<li><a href="/industries/{{ x.slug }}">{{ x.title }}</a></li>{% endfor %}</ul></nav>
-      <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/#capabilities">Digital twins</a></li><li><a href="/#ai">AI services</a></li><li><a href="/#process">How we help</a></li><li><a href="/#about">About us</a></li><li><a href="{{ contact_href|default('#contact') }}">Contact us</a></li></ul></nav>
-      <div><h2>Contact</h2><address><a href="mailto:{{ s.contact_email }}">{{ s.contact_email }}</a><br><a href="tel:{{ s.contact_phone|replace({' ': ''}) }}">{{ s.contact_phone }}</a><br>{{ s.contact_office }}</address></div>
-    </div>
-    <div class="fbottom"><span>{{ s.footer_copyright }}</span><span class="flegal"><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a><a href="/terms">Terms</a></span></div>
-  </div>
+{% block footer %}
+<footer class="site-foot">
+  <span>{{ s.footer_tagline }}</span>
+  <nav class="policy-links" aria-label="Website policies">
+    <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/cookies">Cookie Policy</a><a href="/disclaimer">Website Disclaimer</a>
+  </nav>
+  <span>{{ s.footer_copyright }}</span>
 </footer>
-<div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cb-title" aria-live="polite" hidden>
-  <div>
-    <b id="cb-title">Cookies on this site</b>
-    <p>We only use essential cookies that keep the site and contact form secure. No tracking or advertising. <a href="/cookies">Cookie Policy</a> · <a href="/privacy">Privacy Policy</a></p>
-  </div>
-  <button type="button" class="btn btn-sun" data-cookie-ok>Got it</button>
-</div>
-<script src="/assets/cookie-notice.js"></script>
+{% endblock %}
 <script src="/assets/site.js?v={{ asset_v }}" defer></script>
 </body></html>

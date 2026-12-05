@@ -1,14 +1,9 @@
 {% extends 'base.twig' %}
 {% block main %}
-<section class="nf" aria-labelledby="nf-title">
-  <div class="wrap">
-    <h1 id="nf-title">We could not find that page.</h1>
-    <p class="lede">It may have moved, or the link may be mistyped. These pages are a good place to start.</p>
-    <ul class="rel-list">
-      <li><a href="/">Home<span aria-hidden="true">→</span></a></li>
-      {% for x in industries %}<li><a href="/industries/{{ x.slug }}">{{ x.title }}<span aria-hidden="true">→</span></a></li>{% endfor %}
-      <li><a href="/#contact">Contact us<span aria-hidden="true">→</span></a></li>
-    </ul>
-  </div>
+<section class="section nf" aria-labelledby="nf-title">
+  <p class="eyebrow">404 / Page not found</p>
+  <h1 id="nf-title">We could not find that page.</h1>
+  <p>It may have moved, or the link may be mistyped.</p>
+  <p class="nf-links"><a class="cta" href="/">Back to home <span aria-hidden="true">↗</span></a> <a href="/#contact">Contact us</a></p>
 </section>
 {% endblock %}

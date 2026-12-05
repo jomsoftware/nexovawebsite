@@ -194,85 +194,84 @@
  ],
  "industries": [
   {
-   "title": "Healthcare & clinics",
-   "body": "Patient records, appointments and billing live in paper files, chat threads and separate spreadsheets. Staff retype the same details and patients wait.",
-   "solution": "Clinic management for dental and medical practices: charting and records, appointments with SMS reminders, billing, multiple branches, and it keeps working when the internet doesn't.",
-   "outcome": "Shorter queues, fewer lost records, and a front desk that stops retyping.",
+   "title": "Energy",
+   "body": "Forecasting and operational planning.",
+   "solution": "",
+   "outcome": "",
    "sort": 0
   },
   {
-   "title": "Local government",
-   "body": "Permits, civil records and citizen requests move by hand between offices, and nobody can say where an application is. Disaster offices get minutes of flood warning, not hours.",
-   "solution": "Service and records applications with tracking and approvals, plus watershed-based flood early warning: rainfall forecasts matched to flood simulations, live river and rain sensors, and barangay-level risk alerts.",
-   "outcome": "Faster turnaround, accountable offices, and hours of flood warning instead of minutes.",
+   "title": "Government",
+   "body": "Accountable services and community resilience.",
+   "solution": "",
+   "outcome": "",
    "sort": 1
   },
   {
-   "title": "Retail & distribution",
-   "body": "Stock counts and sales disagree between branches, and the owner finds out at month-end.",
-   "solution": "Point-of-sale for stores and food businesses with inventory that updates as you sell, and ERP for distributors and multi-branch operators: finance, purchasing, sales and BIR-ready books on one set of numbers.",
-   "outcome": "Fewer stock-outs, no surprise shrinkage, and decisions made on today's numbers.",
+   "title": "Healthcare",
+   "body": "Connected clinic workflows.",
+   "solution": "",
+   "outcome": "",
    "sort": 2
   },
   {
-   "title": "Energy & power",
-   "body": "Solar output swings with the weather, rivers and floods reach a plant before the warning does, and the condition of equipment is only known after it fails.",
-   "solution": "Solar forecasting for solar companies. Hydrology and flood inundation modelling for hydro and thermal plants. Digital twins of plants and equipment.",
-   "outcome": "Better dispatch and trading decisions, earlier flood warnings, and maintenance planned before breakdowns.",
+   "title": "Retail",
+   "body": "Inventory and customer engagement.",
+   "solution": "",
+   "outcome": "",
    "sort": 3
   },
   {
-   "title": "Banking & finance",
-   "body": "Approvals and signed documents stall in email, and every handoff adds a day.",
-   "solution": "E-signing and document workflow: approvals routed to the right person, a tamper-evident audit trail, and signing embedded in your own systems through an API. Built around RA 8792 and the Data Privacy Act.",
-   "outcome": "Decisions in hours instead of days, and a clean trail for every audit.",
+   "title": "Finance",
+   "body": "Efficient, auditable processes.",
+   "solution": "",
+   "outcome": "",
    "sort": 4
   },
   {
    "title": "Manufacturing & BPO",
-   "body": "Production, targets and handovers are tracked in separate sheets, so managers manage by phone call.",
-   "solution": "Project and portfolio tracking for PMOs and IT teams, with project health, budgets and risks in one place and status reports leadership actually reads, plus operations dashboards for the floor and the queue.",
-   "outcome": "Fewer blind spots, steadier output, and managers who plan instead of chase.",
+   "body": "Visibility and workflow coordination.",
+   "solution": "",
+   "outcome": "",
    "sort": 5
-  },
-  {
-   "title": "Sports & recreation",
-   "body": "Courts and venues are booked by chat message and notebook, so slots go unfilled and nobody is sure who has paid.",
-   "solution": "Court and venue booking for players, clubs and owners: live availability with GCash and Maya checkout, memberships and tournaments, and a venue portal with POS, QR check-in and reports.",
-   "outcome": "Fuller calendars, payments collected up front, and owners who see the whole venue from one screen.",
-   "sort": 6
   }
  ],
  "ai_services": [
   {
-   "title": "Agentic AI",
-   "body": "Agents that take on multi-step work instead of only answering questions. They read a request, plan the steps, use your systems to carry them out, and ask a person to approve anything that matters.",
-   "outcome": "Routine work such as triage, reconciliation and routing approvals is done for you, and staff handle only the exceptions.",
+   "title": "Agentic development",
+   "body": "Build controlled agents that plan, act and collaborate with people.",
+   "outcome": "AI",
    "sort": 0
   },
   {
-   "title": "RAG knowledge assistants",
-   "body": "An assistant that answers questions from your own manuals, procedures, policies and regulations, and shows the source for every answer. It only shows people what they are already allowed to see.",
-   "outcome": "Staff find the right answer quickly instead of searching shared drives, and every answer can be checked.",
+   "title": "Digital transformation",
+   "body": "Simplify processes, approvals and routine work.",
+   "outcome": "FLOW",
    "sort": 1
   },
   {
-   "title": "Document intelligence",
-   "body": "Software that reads forms, invoices, permits and records, pulls out the details you need, and enters them into your systems. Anything it is unsure about goes to a person to check.",
-   "outcome": "Less retyping, fewer data-entry errors, and records you can finally search.",
+   "title": "Enterprise integration",
+   "body": "Connect applications, APIs and data into coherent operations.",
+   "outcome": "API",
    "sort": 2
   },
   {
-   "title": "Forecasting and prediction",
-   "body": "Models that learn from your historical and sensor data to forecast demand, solar output, river levels or equipment failure, with a clear range of uncertainty and not a single number.",
-   "outcome": "Earlier warnings, better planning, and maintenance scheduled before something breaks.",
+   "title": "Predictive intelligence",
+   "body": "Use forecasting, analytics and early warnings to support decisions.",
+   "outcome": "DATA",
    "sort": 3
   },
   {
-   "title": "Responsible AI",
-   "body": "We set up the safeguards around every AI system: access controls, audit logs, testing against your real cases, and handling of personal data under the Data Privacy Act.",
-   "outcome": "AI your auditors, regulators and staff can trust, with a record of what it did and why.",
+   "title": "Digital twins",
+   "body": "Explore operational models informed by sensor data.",
+   "outcome": "TWIN",
    "sort": 4
+  },
+  {
+   "title": "Interactive experiences",
+   "body": "Create engaging digital interfaces with computer vision.",
+   "outcome": "UX",
+   "sort": 5
   }
  ]
 }

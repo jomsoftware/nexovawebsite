@@ -11,11 +11,11 @@ final class ListController extends Controller
 {
     public const CONFIG = [
         'industries' => ['table' => 'industries', 'title' => 'Industries', 'single' => 'industry', 'fields' => [
-            'title' => ['Industry name', 'text'], 'body' => ['The problem (what is slowing them down)', 'textarea'],
-            'solution' => ['What we build', 'textarea'], 'outcome' => ['What changes (the result)', 'textarea'],
+            'title' => ['Industry name (tab label)', 'text'], 'body' => ['One line shown when the tab is selected', 'textarea'],
         ]],
-        'ai' => ['table' => 'ai_services', 'title' => 'AI services', 'single' => 'AI service', 'fields' => [
-            'title' => ['Service name', 'text'], 'body' => ['What we build', 'textarea'], 'outcome' => ['What changes (the result)', 'textarea'],
+        'ai' => ['table' => 'ai_services', 'title' => 'Capabilities', 'single' => 'capability', 'fields' => [
+            'title' => ['Capability name', 'text'], 'body' => ['One-line description', 'textarea'],
+            'outcome' => ['Short label in the diagram (up to 4 letters, e.g. AI, API)', 'text'],
         ]],
         'services' => ['table' => 'services', 'title' => 'Services', 'single' => 'service', 'fields' => [
             'title' => ['Title', 'text'], 'body' => ['Description', 'textarea'], 'icon' => ['Icon (inline SVG, optional)', 'code'],

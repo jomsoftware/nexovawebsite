@@ -34,15 +34,10 @@ final class Content
         return $rows;
     }
 
-    /** AI services in display order, each with a slug and the diagram under public/assets/ai/{slug}.svg when one exists. */
+    /** Capabilities (stored in ai_services) in display order. outcome holds the short diagram label. */
     public function aiServices(): array
     {
-        $rows = $this->db->query('SELECT * FROM ai_services ORDER BY sort, id')->fetchAll();
-        foreach ($rows as &$r) {
-            $r['slug'] = self::slug($r['title']);
-            $r['image'] = is_file(__DIR__ . '/../../public/assets/ai/' . $r['slug'] . '.svg') ? '/assets/ai/' . $r['slug'] . '.svg' : null;
-        }
-        return $rows;
+        return $this->db->query('SELECT * FROM ai_services ORDER BY sort, id')->fetchAll();
     }
 
     public function services(): array

@@ -1,108 +1,173 @@
 {% extends 'base.twig' %}
 {% block main %}
-  <section class="hero" aria-labelledby="hero-title">
-    <canvas class="scene" data-scene="dawn" aria-hidden="true"></canvas>
-    <div class="wrap hero-copy">
-      <h1 id="hero-title">{{ (s.hero_title ~ ' ' ~ s.hero_accent)|trim }}.</h1>
-      {% if s.hero_scope %}<p class="scope">{{ s.hero_scope }}</p>{% endif %}
-      <p class="lede">{{ s.hero_lede }}</p>
-      <div class="ctas">
-        <a class="btn btn-sun" href="#contact">Tell us your problem</a>
-        <a class="btn btn-ghost" href="#industries">Find your industry</a>
-      </div>
-      <ul class="checks"><li>{{ s.hero_check1 }}</li><li>{{ s.hero_check2 }}</li><li>{{ s.hero_check3 }}</li></ul>
-    </div>
-  </section>
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <p class="eyebrow">{{ s.hero_kicker }}</p>
+    <h1 id="hero-title">
+      <span class="line"><b>{{ s.hero_line1 }}</b></span>
+      <span class="line"><b>{{ s.hero_line2 }}</b></span>
+      <span class="line accent"><b>{{ s.hero_accent }}</b></span>
+    </h1>
+    <p>{{ s.hero_lede }}</p>
+    <a class="cta" href="#approach">{{ s.hero_cta }} <span aria-hidden="true">↘</span></a>
+  </div>
+  <div class="machine">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 450 440"><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#b4c6c7" stroke-width=".6"/></pattern></defs><rect x="10" y="10" width="430" height="420" fill="url(#grid)"/><g stroke="#53757c" stroke-width="1" fill="none"><circle cx="225" cy="220" r="180"/><path d="M225 22V420M20 220H430" stroke-dasharray="3 6"/></g><g fill="none" stroke="#008eb6" stroke-width="2"><path d="M225 220L115 90M225 220L340 100M225 220L340 330M225 220L100 340"/><path class="signal" stroke="#fff" stroke-width="5" d="M115 90L225 220L340 330M340 100L225 220L100 340"/></g><g class="part p1"><path d="M55 90l60 -35 60 35 -60 35z" fill="#0b81b0"/><path d="M55 90v40l60 35v-40z" fill="#005c84"/><path d="M115 125l60 -35v40l-60 35z" fill="#00465f"/><text x="115" y="94" text-anchor="middle" fill="white" font-size="13" font-weight="bold">DATA</text></g><g class="part p2"><path d="M280 100l60 -35 60 35 -60 35z" fill="#d8ef64"/><path d="M280 100v40l60 35v-40z" fill="#a5bd42"/><path d="M340 135l60 -35v40l-60 35z" fill="#829834"/><text x="340" y="104" text-anchor="middle" font-size="13" font-weight="bold">TOOLS</text></g><g class="part p3"><path d="M280 315l60 -35 60 35 -60 35z" fill="#a0c8d0"/><path d="M280 315v40l60 35v-40z" fill="#719ba5"/><path d="M340 350l60 -35v40l-60 35z" fill="#517c87"/><text x="340" y="319" text-anchor="middle" font-size="13" font-weight="bold">PEOPLE</text></g><g class="part p4"><path d="M40 315l60 -35 60 35 -60 35z" fill="#e5e6df"/><path d="M40 315v40l60 35v-40z" fill="#a8b6b4"/><path d="M100 350l60 -35v40l-60 35z" fill="#839c9d"/><text x="100" y="319" text-anchor="middle" font-size="13" font-weight="bold">SYSTEMS</text></g><g><path d="M145 210l80 -47 80 47 -80 47z" fill="#163640"/><path d="M145 210v55l80 47v-55z" fill="#0e252e"/><path d="M225 257l80 -47v55l-80 47z" fill="#285360"/><path d="M200 205l18 10 -18 10m25 -30l18 10 -18 10" fill="none" stroke="#d8ef64" stroke-width="5"/><text x="225" y="283" text-anchor="middle" fill="white" font-size="10">ORCHESTRATION</text></g></svg>
+    <div class="technical" aria-hidden="true">FIG. 01 / INTELLIGENCE IN MOTION<br>MOVE YOUR POINTER TO EXPLORE</div>
+  </div>
+</section>
 
-  <section id="industries" class="inds" aria-labelledby="ind-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="ind-title">{{ s.industries_title }}</h2>
-        <p>{{ s.industries_lede }}</p>
-      </div>
-      <ul class="ind-list" data-industries>
-        {% for i in industries %}
-        <li class="ind{{ loop.first ? ' on' }}" data-slug="{{ i.slug }}">
-          <h3><a class="ind-tab" href="/industries/{{ i.slug }}">{{ i.title }}</a></h3>
-          <div class="ind-body">
-            <div><p class="k">What slows it down</p><p>{{ i.body }}</p></div>
-            <div><p class="k">What changes</p><p class="outcome">{{ i.outcome }}</p></div>
-            <p class="ind-go"><a class="btn btn-ghost" href="/industries/{{ i.slug }}">{{ i.title }} applications</a></p>
-          </div>
-        </li>
-        {% endfor %}
-      </ul>
-      <p class="ind-more">Don't see your industry? <a href="#contact">Tell us how your work runs</a> and we will tell you honestly whether we can help.</p>
-    </div>
-  </section>
+{% set words = s.ticker|split(',')|map(w => w|trim|upper)|filter(w => w) %}
+<div class="ticker" aria-hidden="true"><div>{% for n in 1..4 %}{% for w in words %}{{ w }} ✳ &nbsp; {% endfor %}{% endfor %}</div></div>
 
-  <section id="capabilities" class="caps" aria-labelledby="caps-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="caps-title">{{ s.caps_title }}</h2>
-        <p>{{ s.caps_lede }}</p>
-      </div>
-      <article id="digital-twin" class="cap cap-twin">
-        <div class="twin-wrap">
-          <canvas class="scene" data-scene="twin" data-industry="energy-power" role="img" aria-label="Animated model of an industrial site with a sensor on each building"></canvas>
-        </div>
-        <div class="cap-text">
-          <h3>{{ s.twin_title }}</h3>
-          <p>{{ s.twin_body }}</p>
-          <p class="outcome">{{ s.twin_outcome }}</p>
-          <p class="fine">Illustrative model, not client data.</p>
-        </div>
-      </article>
-      <article id="digital-transformation" class="cap">
-        <img src="/assets/photos/digital-transformation.jpg" srcset="/assets/photos/digital-transformation-800.jpg 800w, /assets/photos/digital-transformation.jpg 1600w" sizes="(max-width: 860px) 100vw, 45vw" width="1600" height="900" alt="Two colleagues reviewing a data dashboard on a laptop" loading="lazy" decoding="async">
-        <div class="cap-text">
-          <h3>{{ s.dt_title }}</h3>
-          <p>{{ s.dt_body }}</p>
-          <p class="outcome">{{ s.dt_outcome }}</p>
-        </div>
-      </article>
-    </div>
-  </section>
+<section class="section intro reveal" id="approach" aria-labelledby="approach-title">
+  <div>
+    <p class="eyebrow">01 / Our approach</p>
+    <h2 id="approach-title">{{ s.approach_title }}</h2>
+  </div>
+  <p>{{ s.approach_lede }}</p>
+</section>
 
-  <section id="ai" class="ai" aria-labelledby="ai-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="ai-title">{{ s.ai_title }}</h2>
-        <p>{{ s.ai_lede }}</p>
-      </div>
-      <div class="ai-grid">
-        {% for a in ai %}
-        <article id="{{ a.slug }}">
-          {% if a.image %}<img src="{{ a.image }}" width="800" height="450" alt="Diagram of {{ a.title|lower }}" loading="lazy" decoding="async">{% endif %}
-          <h3>{{ a.title }}</h3>
-          <p>{{ a.body }}</p>
-          <p class="outcome">{{ a.outcome }}</p>
-        </article>
-        {% endfor %}
-      </div>
+<section class="story chapter" id="story" aria-label="How we transform work">
+  <ol class="sr-only">
+    {% for n in 1..4 %}<li>{{ attribute(s, 'story' ~ n ~ '_label') }}: {{ attribute(s, 'story' ~ n ~ '_title') }} {{ attribute(s, 'story' ~ n ~ '_body') }}</li>
+    {% endfor %}
+  </ol>
+  <div class="sticky" aria-hidden="true">
+    <div>
+      <p class="eyebrow" id="chapterNo">01 / {{ s.story1_label }}</p>
+      <h2 id="chapterTitle">{{ s.story1_title }}</h2>
+      <p id="chapterText">{{ s.story1_body }}</p>
+      <div class="stage-dots" id="dots">{% for n in 1..4 %}<i{{ loop.first ? ' class="on"' }}
+        data-no="{{ '%02d'|format(n) }} / {{ attribute(s, 'story' ~ n ~ '_label') }}"
+        data-title="{{ attribute(s, 'story' ~ n ~ '_title') }}"
+        data-text="{{ attribute(s, 'story' ~ n ~ '_body') }}"></i>{% endfor %}</div>
     </div>
-  </section>
+    <div>
+      <svg id="system" viewBox="0 0 560 420">
+        <g fill="none" stroke="#68858b" stroke-width="1"><circle cx="280" cy="210" r="168"/><circle cx="280" cy="210" r="112"/><path d="M30 210H530M280 20V400" stroke-dasharray="3 6"/></g>
+        <g id="links" stroke="#d8ef64" stroke-width="2" fill="none"></g>
+        <g id="nodes"></g>
+        <g id="core" opacity="0"><circle cx="280" cy="210" r="54" fill="#d8ef64"/><text x="280" y="206" text-anchor="middle" font-size="12" font-weight="bold" fill="#153640">CONTROLLED</text><text x="280" y="223" text-anchor="middle" font-size="12" font-weight="bold" fill="#153640">AGENTS</text></g>
+      </svg>
+      <div class="caption">FIG. 02 / BUSINESS SYSTEMS · SCROLL TO TRANSFORM</div>
+    </div>
+  </div>
+</section>
 
-  <section id="process" class="process" aria-labelledby="process-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="process-title">{{ s.process_title }}</h2>
-        <p>{{ s.process_lede }}</p>
-      </div>
-      <div class="rail" aria-hidden="true"><i data-rail></i></div>
-      <ol class="steps">
-        {% for st in steps %}<li><span class="num">{{ loop.index }}</span><h3>{{ st.title }}</h3><p>{{ st.body }}</p><p class="out">{{ st.deliverable }}</p></li>
-        {% endfor %}
-      </ol>
+<section class="section" id="capabilities" aria-labelledby="caps-title">
+  <p class="eyebrow reveal">02 / What we do</p>
+  <h2 class="reveal" id="caps-title">{{ s.caps_title }}</h2>
+  <div class="capabilities">
+    <div class="cap-list" id="capList" role="group" aria-label="Capabilities">
+      {% for c in caps %}
+      <button type="button" class="{{ loop.first ? 'active' }}" aria-pressed="{{ loop.first ? 'true' : 'false' }}" aria-controls="capPanel"
+        data-name="{{ c.title }}" data-desc="{{ c.body }}" data-label="{{ c.outcome|default(c.title|split(' ')|first|slice(0, 4))|upper }}">
+        <small>{{ '%02d'|format(loop.index) }}</small>{{ c.title }}<b aria-hidden="true">↗</b>
+      </button>
+      {% endfor %}
     </div>
-  </section>
+    {% set first = caps|first %}
+    <div class="cap-art" id="capPanel" aria-live="polite">
+      <span class="eyebrow" id="capIndex">01 / {{ first.title|default('') }}</span>
+      <svg viewBox="0 0 420 210" id="capGraphic" aria-hidden="true"></svg>
+      <p id="capDescription">{{ first.body|default('') }}</p>
+    </div>
+  </div>
+</section>
 
-  <section id="about" class="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <h2 id="about-title">{{ s.about_title }}</h2>
-      <p class="pull">{{ s.about_lede }}</p>
+<section class="section lab" id="lab" aria-labelledby="lab-title">
+  <div class="labgrid">
+    <div class="reveal">
+      <p class="eyebrow">03 / Innovation laboratory</p>
+      <h2 id="lab-title">{{ s.lab_title }}</h2>
+      <p>{{ s.lab_lede }}</p>
+      <p class="caption">INTERACTIVE SIMULATION / NO LIVE AI OR EXTERNAL TRANSACTIONS</p>
     </div>
-  </section>
+    <div class="console">
+      <div class="console-top">
+        <span class="eyebrow">Agent execution / demo</span>
+        <select id="scenario" aria-label="Business scenario">
+          <option>Procurement</option><option>Finance</option><option>Human resources</option>
+          <option>Operations</option><option>Customer service</option><option>Management</option>
+        </select>
+      </div>
+      <div class="steps" id="steps">
+        <div class="step"><small>01</small>Request</div>
+        <div class="step"><small>02</small>Validate</div>
+        <div class="step"><small>03</small>Human review</div>
+        <div class="step"><small>04</small>Record</div>
+      </div>
+      <div class="log" id="log" role="status" aria-live="polite">Ready. Choose a scenario and run the workflow.</div>
+      <div class="actions">
+        <button type="button" class="primary" id="run">Run workflow <span aria-hidden="true">▶</span></button>
+        <button type="button" id="approve" disabled>Approve</button>
+        <button type="button" id="reject" disabled>Return</button>
+        <button type="button" id="reset">Reset <span aria-hidden="true">↻</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section portfolio" id="work" aria-labelledby="work-title">
+  <p class="eyebrow reveal">04 / Selected innovations</p>
+  <div class="intro">
+    <h2 class="reveal" id="work-title">{{ s.work_title }}</h2>
+    <p>{{ s.work_lede }}</p>
+  </div>
+  <div class="gallery-controls">
+    <button type="button" id="prev" aria-label="Previous project">←</button>
+    <button type="button" id="next" aria-label="Next project">→</button>
+  </div>
+</section>
+<div class="track" id="track">
+  {% set work = [
+    {name: 'Looksmith Studio', line: 'Interactive AI experiences', img: 'looksmith-studio', alt: 'Shopper trying on outfits with an interactive AI mirror', url: 'https://looksmith-studio.com/'},
+    {name: 'SinagPH', line: 'Solar and weather forecasting', img: 'sinagph', alt: 'Solar farm with a weather and solar output forecast overlay', url: 'https://sinag-forecast.com/'},
+    {name: 'HINUHA SMART', line: 'Flood intelligence · affiliated venture', img: 'hinuha-smart', alt: 'Disaster response team reviewing a flood risk map', url: 'https://smart-ews-app-production.up.railway.app/'},
+    {name: 'SignEase', line: 'Digital document signing', img: 'signease', alt: 'Laptop showing a digitally signed document', url: 'https://signeasecloud.com/'},
+  ] %}
+  {% for p in work %}
+  <article class="project">
+    <div class="image"><img src="/assets/work/{{ p.img }}.jpg" width="512" height="449" alt="{{ p.alt }}" loading="lazy" decoding="async"></div>
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.line }}</p>
+    <a href="{{ p.url }}" target="_blank" rel="noopener noreferrer">Explore project <span aria-hidden="true">↗</span></a>
+  </article>
+  {% endfor %}
+  <article class="project">
+    <div class="image app-preview"><div class="pmo-app" role="img" aria-label="PMO Hub enterprise project portfolio management interface preview"><div class="pmo-side"><div class="pmo-mark">PMO<br>HUB</div><div class="pmo-nav"><span>Portfolio</span><span>Roadmaps</span><span>Resources</span><span>Risks</span><span>Reports</span></div></div><div class="pmo-main"><div class="pmo-top"><div><div class="pmo-title">Portfolio command center</div><div class="pmo-meta">Enterprise Project Portfolio Management Solutions</div></div><div class="pmo-score"><span>89% on track</span><span>24 active</span></div></div><div class="pmo-kpis"><div><small>Strategic programs</small><strong>08</strong></div><div><small>Budget utilization</small><strong>72%</strong></div><div><small>Resource capacity</small><strong>84%</strong></div><div><small>Delivery confidence</small><strong>High</strong></div></div><div class="pmo-grid"><div class="pmo-panel"><h4>Portfolio timeline</h4><div class="timeline-row"><b>ERP</b><div class="bar"><i style="width:78%"></i></div><span>Q3</span></div><div class="timeline-row"><b>SCM</b><div class="bar"><i class="slate" style="width:56%"></i></div><span>Q2</span></div><div class="timeline-row"><b>HRIS</b><div class="bar"><i class="lime" style="width:63%"></i></div><span>Q4</span></div><div class="timeline-row"><b>BI</b><div class="bar"><i style="width:44%"></i></div><span>Q2</span></div><div class="timeline-row"><b>Mobile</b><div class="bar"><i class="slate" style="width:68%"></i></div><span>Q3</span></div><div class="pmo-foot"><span>Prioritize initiatives</span><span>Monitor progress</span></div></div><div class="pmo-panel"><h4>Performance & alignment</h4><div class="mini-chart"><i style="height:32%"></i><i style="height:48%"></i><i style="height:65%"></i><i style="height:54%"></i><i style="height:78%"></i><i style="height:88%"></i></div><div class="align-list"><div class="align-item"><span>Growth</span><div class="line"><span style="width:91%"></span></div><b>91</b></div><div class="align-item"><span>Efficiency</span><div class="line"><span style="width:84%"></span></div><b>84</b></div><div class="align-item"><span>Risk</span><div class="line"><span style="width:73%"></span></div><b>73</b></div></div><div class="pmo-foot"><span>Balance resources</span><span>Support decisions</span></div></div></div></div></div></div>
+    <h3>PMO Hub</h3>
+    <p>Enterprise Project Portfolio Management Solutions</p>
+    <span class="coming-soon">Enterprise planning, prioritization, resource governance and performance oversight.</span>
+    <p class="pmo-disclosure">Illustrative interface concept · sample data, not measured results.</p>
+  </article>
+</div>
+
+<section class="section industry" id="industries" aria-labelledby="ind-title">
+  <p class="eyebrow">05 / Industries</p>
+  <h2 class="reveal" id="ind-title">{{ s.industries_title }}</h2>
+  <div class="tabs" id="industryTabs" role="group" aria-label="Industries">
+    {% for i in industries %}<button type="button" class="{{ loop.first ? 'active' }}" aria-pressed="{{ loop.first ? 'true' : 'false' }}" aria-controls="industryOutput" data-text="{{ i.body }}">{{ i.title }}</button>
+    {% endfor %}
+  </div>
+  <p class="industry-output" id="industryOutput" aria-live="polite">{{ (industries|first).body|default('') }}</p>
+</section>
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div>
+    <p class="eyebrow">06 / Purpose</p>
+    <h2 class="reveal" id="about-title">{{ s.about_title }}</h2>
+    <p>{{ s.about_vision }}</p>
+    <p>{{ s.about_mission }}</p>
+  </div>
+  <div>
+    <h3 class="eyebrow">Responsible by design</h3>
+    <p>{{ s.about_responsible }}</p>
+    <h3 class="eyebrow">How we deliver</h3>
+    <p>{{ steps|map(x => x.title)|join(' → ') }}. {{ s.about_deliver }}</p>
+  </div>
+</section>
 
 {% include 'partials/contact.twig' %}
 {% endblock %}

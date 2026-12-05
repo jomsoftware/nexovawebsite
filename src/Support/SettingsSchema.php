@@ -6,41 +6,53 @@ final class SettingsSchema
 {
     public static function groups(): array
     {
-        $sec = fn(string $p) => [
-            "{$p}_title" => ['Heading', 'text'],
-            "{$p}_lede" => ['Intro text', 'textarea'],
-        ];
+        $story = [];
+        foreach ([1, 2, 3, 4] as $n) {
+            $story["story{$n}_label"] = ["Chapter $n: label", 'text'];
+            $story["story{$n}_title"] = ["Chapter $n: heading", 'text'];
+            $story["story{$n}_body"] = ["Chapter $n: text", 'textarea'];
+        }
         return [
             'General' => [
                 'site_title' => ['Site / page title', 'text'],
+                'footer_tagline' => ['Footer tagline', 'text'],
                 'footer_copyright' => ['Footer copyright line', 'text'],
             ],
             'Hero' => [
-                'hero_title' => ['Heading', 'text'],
-                'hero_accent' => ['Heading, second half (optional, same style)', 'text'],
-                'hero_scope' => ['Scope line under the heading (also read by search engines)', 'text'],
+                'hero_kicker' => ['Small line above the heading', 'text'],
+                'hero_line1' => ['Heading, line 1', 'text'],
+                'hero_line2' => ['Heading, line 2', 'text'],
+                'hero_accent' => ['Heading, line 3 (blue)', 'text'],
                 'hero_lede' => ['Intro text', 'textarea'],
-                'hero_check1' => ['Check item 1', 'text'],
-                'hero_check2' => ['Check item 2', 'text'],
-                'hero_check3' => ['Check item 3', 'text'],
+                'hero_cta' => ['Button text', 'text'],
+                'ticker' => ['Scrolling band (words separated by commas)', 'text'],
             ],
-            'Industries section' => $sec('industries'),
-            'Across every industry' => [
+            'Approach' => [
+                'approach_title' => ['Heading', 'text'],
+                'approach_lede' => ['Intro text', 'textarea'],
+            ],
+            'Scroll story (four chapters)' => $story,
+            'Capabilities (the list itself is under Capabilities)' => [
                 'caps_title' => ['Heading', 'text'],
-                'caps_lede' => ['Intro text', 'textarea'],
-                'twin_title' => ['Digital twin: name', 'text'],
-                'twin_body' => ['Digital twin: what it is', 'textarea'],
-                'twin_outcome' => ['Digital twin: what changes', 'textarea'],
-                'dt_title' => ['Digital transformation: name', 'text'],
-                'dt_body' => ['Digital transformation: what it is', 'textarea'],
-                'dt_outcome' => ['Digital transformation: what changes', 'textarea'],
             ],
-            'AI services section' => [
-                'ai_title' => ['Heading', 'text'],
-                'ai_lede' => ['Intro text', 'textarea'],
+            'Agent demo' => [
+                'lab_title' => ['Heading', 'text'],
+                'lab_lede' => ['Intro text', 'textarea'],
             ],
-            'How we help section' => $sec('process'),
-            'About section' => $sec('about'),
+            'Selected work' => [
+                'work_title' => ['Heading', 'text'],
+                'work_lede' => ['Intro text', 'textarea'],
+            ],
+            'Industries (the tabs are under Industries)' => [
+                'industries_title' => ['Heading', 'text'],
+            ],
+            'Purpose (delivery steps are under How we work steps)' => [
+                'about_title' => ['Heading', 'text'],
+                'about_vision' => ['Vision', 'textarea'],
+                'about_mission' => ['Mission', 'textarea'],
+                'about_responsible' => ['Responsible by design', 'textarea'],
+                'about_deliver' => ['How we deliver', 'textarea'],
+            ],
             'Search engines (SEO)' => [
                 'seo_title' => ['Home page title (about 60 characters)', 'text'],
                 'seo_description' => ['Home page description (up to 160 characters)', 'textarea'],
@@ -50,8 +62,7 @@ final class SettingsSchema
                 'contact_lede' => ['Intro text', 'textarea'],
                 'contact_email' => ['Email', 'text'],
                 'contact_phone' => ['Phone', 'text'],
-                'contact_office' => ['Office', 'text'],
-                'contact_website' => ['Website', 'text'],
+                'contact_office' => ['Location', 'text'],
             ],
         ];
     }

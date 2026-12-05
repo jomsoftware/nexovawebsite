@@ -6,36 +6,10 @@ use App\Support\Db;
 use App\Support\Settings;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use Slim\Exception\HttpNotFoundException;
 use Slim\Views\Twig;
 
 final class SiteController
 {
-    /** Alt text for the industry photos in public/assets/photos/{slug}.jpg (see CREDITS.txt). */
-    private const PHOTO_ALT = [
-        'energy-power' => 'Solar panels across a hillside solar farm',
-        'local-government' => 'Aerial view of a riverside town',
-        'healthcare-clinics' => 'Dentist treating a patient in a dental clinic',
-        'retail-distribution' => 'Shelves of goods at a neighbourhood store',
-        'banking-finance' => 'Hand signing a document with a pen',
-        'manufacturing-bpo' => 'Workshop floor of a manufacturing plant',
-        'sports-recreation' => 'Badminton player returning a shot on an indoor court',
-    ];
-
-    /** Sample readings for the digital-twin section of an industry page. Only these slugs get a twin. */
-    private const TWIN = [
-        'energy-power' => [
-            ['label' => 'Plant output', 'value' => 38.4, 'unit' => 'MW', 'decimals' => 1],
-            ['label' => 'River level at intake', 'value' => 2.1, 'unit' => 'm', 'decimals' => 1],
-            ['label' => 'Inverters online', 'value' => 96, 'unit' => 'of 98', 'decimals' => 0],
-        ],
-        'manufacturing-bpo' => [
-            ['label' => 'Line output', 'value' => 640, 'unit' => 'units/h', 'decimals' => 0],
-            ['label' => 'Machines running', 'value' => 23, 'unit' => 'of 24', 'decimals' => 0],
-            ['label' => 'Open work orders', 'value' => 7, 'unit' => '', 'decimals' => 0],
-        ],
-    ];
-
     public function __construct(private Twig $view, private Content $content, private Settings $settings) {}
 
     private function baseUrl(): string
@@ -87,14 +61,12 @@ final class SiteController
                 '@type' => 'ContactPoint', 'contactType' => 'sales', 'email' => $s['contact_email'] ?? null,
                 'telephone' => $s['contact_phone'] ?? null, 'areaServed' => 'PH', 'availableLanguage' => ['en', 'fil'],
             ],
-            'knowsAbout' => array_merge(['Digital twins', 'Digital transformation'], array_column($this->content->aiServices(), 'title')),
+            'knowsAbout' => array_merge(['Agentic AI', 'Intelligent automation'], array_column($this->content->aiServices(), 'title')),
             'hasOfferCatalog' => [
-                '@type' => 'OfferCatalog', 'name' => 'Industry applications',
-                'itemListElement' => array_map(fn($i) => [
-                    '@type' => 'Offer', 'itemOffered' => [
-                        '@type' => 'Service', 'name' => $i['title'] . ' applications', 'url' => $base . '/industries/' . $i['slug'],
-                    ],
-                ], $this->content->industries()),
+                '@type' => 'OfferCatalog', 'name' => 'Capabilities',
+                'itemListElement' => array_map(fn($c) => [
+                    '@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $c['title'], 'description' => $c['body']],
+                ], $this->content->aiServices()),
             ],
         ];
     }
@@ -111,85 +83,36 @@ final class SiteController
             'jsonld' => [
                 self::ld($this->org($s)),
                 self::ld(['@type' => 'WebSite', 'name' => 'Nexova', 'url' => $base . '/', 'inLanguage' => 'en-PH', 'publisher' => ['@id' => $base . '/#org']]),
-                self::ld([
-                    '@type' => 'ItemList', 'name' => 'Industries Nexova builds applications for',
-                    'itemListElement' => array_map(fn($i, $n) => [
-                        '@type' => 'ListItem', 'position' => $n + 1, 'name' => $i['title'], 'url' => $base . '/industries/' . $i['slug'],
-                    ], $this->content->industries(), array_keys($this->content->industries())),
-                ]),
             ],
         ]);
-        return $this->view->render($res, 'site.twig', $data + ['steps' => $this->content->steps(), 'ai' => $this->content->aiServices()]);
+        return $this->view->render($res, 'site.twig', $data + ['steps' => $this->content->steps(), 'caps' => $this->content->aiServices()]);
     }
 
-    public function industry(Request $req, Response $res, array $args): Response
+    /** Industry pages were retired; send old links (and their search ranking) to the industries section. */
+    public function industry(Request $req, Response $res): Response
     {
-        $match = null;
-        foreach ($this->content->industries() as $i) {
-            if ($i['slug'] === $args['slug']) {
-                $match = $i;
-            }
-        }
-        if (!$match) {
-            throw new HttpNotFoundException($req);
-        }
-        $base = $this->baseUrl();
-        $url = $base . '/industries/' . $match['slug'];
-        $alt = self::PHOTO_ALT[$match['slug']] ?? $match['title'] . ' in the Philippines';
-        $photo = '/assets/photos/' . $match['slug'] . '.jpg';
-        $small = '/assets/photos/' . $match['slug'] . '-800.jpg';
-        $srcset = is_file(__DIR__ . '/../../public' . $small) ? $small . ' 800w, ' . $photo . ' 1600w' : null;
-        $data = $this->common([
-            'title' => $match['title'] . ' applications in the Philippines | Nexova',
-            'description' => self::clip($match['solution']),
-            'canonical' => $url,
-            'og_image' => $base . '/assets/photos/' . $match['slug'] . '.jpg', 'og_w' => 1600, 'og_h' => 900,
-            'og_alt' => $alt,
-            'preload_image' => $photo, 'preload_srcset' => $srcset,
-            'jsonld' => [
-                self::ld([
-                    '@type' => 'Service', 'name' => $match['title'] . ' applications', 'serviceType' => $match['title'],
-                    'description' => $match['solution'], 'url' => $url, 'areaServed' => ['@type' => 'Country', 'name' => 'Philippines'],
-                    'image' => $base . '/assets/photos/' . $match['slug'] . '.jpg',
-                    'provider' => ['@id' => $base . '/#org'],
-                ]),
-                self::ld([
-                    '@type' => 'BreadcrumbList', 'itemListElement' => [
-                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $base . '/'],
-                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Industries', 'item' => $base . '/#industries'],
-                        ['@type' => 'ListItem', 'position' => 3, 'name' => $match['title'], 'item' => $url],
-                    ],
-                ]),
-            ],
-        ]);
-        return $this->view->render($res, 'industry.twig', $data + [
-            'i' => $match, 'photo_alt' => $alt, 'photo_srcset' => $srcset, 'twin' => self::TWIN[$match['slug']] ?? null, 'body_class' => 'page-industry',
-        ]);
+        return $res->withStatus(301)->withHeader('Location', '/#industries');
     }
 
-    /** Static legal pages: privacy, cookies, terms. */
+    /** Static legal pages: privacy, cookies, terms, disclaimer. */
     public function legal(Request $req, Response $res, array $args): Response
     {
-        $titles = ['privacy' => 'Privacy Policy', 'cookies' => 'Cookie Policy', 'terms' => 'Terms of Use'];
+        $titles = ['privacy' => 'Privacy Policy', 'cookies' => 'Cookie Policy', 'terms' => 'Terms of Use', 'disclaimer' => 'Website Disclaimer'];
         $page = $args['page'];
         $data = $this->common([
             'title' => $titles[$page] . ' | Nexova',
             'description' => $titles[$page] . ' for the Nexova website.',
             'canonical' => $this->baseUrl() . '/' . $page,
         ]);
-        return $this->view->render($res, 'legal.twig', $data + ['contact_href' => '/#contact', 'body_class' => 'page-plain', 'page' => $page, 'doc' => ['title' => $titles[$page]], 'updated' => '4 December 2026']);
+        return $this->view->render($res, 'legal.twig', $data + ['contact_href' => '/#contact', 'body_class' => 'page-plain', 'page' => $page, 'doc' => ['title' => $titles[$page]], 'updated' => '5 December 2026']);
     }
 
     public function sitemap(Request $req, Response $res): Response
     {
         $base = $this->baseUrl();
-        $paths = ['/'];
-        foreach ($this->content->industries() as $i) {
-            $paths[] = '/industries/' . $i['slug'];
-        }
-        array_push($paths, '/privacy', '/cookies', '/terms');
+        $paths = ['/', '/privacy', '/cookies', '/terms', '/disclaimer'];
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-        $mod = date('Y-m-d', max(filemtime(__DIR__ . '/../../templates/site.twig'), filemtime(__DIR__ . '/../../templates/industry.twig'), filemtime(__DIR__ . '/../../public/assets/site.css')));
+        $mod = date('Y-m-d', max(filemtime(__DIR__ . '/../../templates/site.twig'), filemtime(__DIR__ . '/../../public/assets/site.css')));
         foreach ($paths as $p) {
             $xml .= '  <url><loc>' . htmlspecialchars($base . $p, ENT_XML1) . '</loc><lastmod>' . $mod . '</lastmod></url>' . "\n";
         }

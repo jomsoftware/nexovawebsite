@@ -1,27 +1,25 @@
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <div>
-        <h2 id="contact-title">{{ s.contact_title }}</h2>
-        <p class="lede">{{ s.contact_lede }}</p>
-        <dl class="info">
-          <dt>Email</dt><dd><a href="mailto:{{ s.contact_email }}">{{ s.contact_email }}</a></dd>
-          <dt>Phone</dt><dd><a href="tel:{{ s.contact_phone|replace({' ': ''}) }}">{{ s.contact_phone }}</a></dd>
-          <dt>Office</dt><dd>{{ s.contact_office }}</dd>
-        </dl>
-      </div>
-      <form id="contact-form" method="post" action="/contact" novalidate>
-        <input type="hidden" name="{{ csrf.keys.name }}" value="{{ csrf.name }}"><input type="hidden" name="{{ csrf.keys.value }}" value="{{ csrf.value }}">
-        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-        <h3>Tell us what is slowing you down</h3>
-        <label>Full name<input id="f-name" name="name" required autocomplete="name"></label>
-        <label>Company<input id="f-company" name="company" autocomplete="organization"></label>
-        <label>Work email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
-        <label>Mobile<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
-        <label class="full">Your industry<select id="f-service" name="service">{% for x in industries %}<option{{ current is defined and current == x.title ? ' selected' }}>{{ x.title }}</option>{% endfor %}<option>Another industry</option></select></label>
-        <label class="full">The problem<textarea id="f-msg" name="message" placeholder="What is slowing your team down today, in your own words."></textarea></label>
-        <label class="full consent"><input type="checkbox" name="consent" value="1" required><span>I agree that Nexova may use these details to respond to my enquiry, as described in the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
-        <div class="full"><button class="btn btn-sun" type="submit">Send request</button></div>
-        <p class="form-msg" id="form-msg" role="status" hidden></p>
-      </form>
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact-grid">
+    <div>
+      <p class="eyebrow">07 / Let's build together</p>
+      <h2 class="reveal" id="contact-title">{{ s.contact_title }}</h2>
+      <p class="lede">{{ s.contact_lede }}</p>
+      <p class="direct"><a href="mailto:{{ s.contact_email }}">{{ s.contact_email }} <span aria-hidden="true">↗</span></a></p>
+      <p class="direct"><a href="tel:{{ s.contact_phone|replace({' ': ''}) }}">{{ s.contact_phone }}</a></p>
+      <p>{{ s.contact_office }}</p>
     </div>
-  </section>
+    <form id="contact-form" method="post" action="/contact" novalidate>
+      <input type="hidden" name="{{ csrf.keys.name }}" value="{{ csrf.name }}"><input type="hidden" name="{{ csrf.keys.value }}" value="{{ csrf.value }}">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <label>Full name<input name="name" required autocomplete="name"></label>
+      <label>Company<input name="company" autocomplete="organization"></label>
+      <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Mobile<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">Your industry<select name="service">{% for x in industries %}<option>{{ x.title }}</option>{% endfor %}<option>Another industry</option></select></label>
+      <label class="full">What is slowing you down?<textarea name="message" rows="4" placeholder="Describe the problem in your own words."></textarea></label>
+      <label class="full consent"><input type="checkbox" name="consent" value="1" required><span>I agree that Nexova may use these details to respond to my enquiry, as described in the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+      <div class="full"><button class="cta cta-light" type="submit">Send request <span aria-hidden="true">↗</span></button></div>
+      <p class="form-msg full" id="form-msg" role="status" hidden></p>
+    </form>
+  </div>
+</section>

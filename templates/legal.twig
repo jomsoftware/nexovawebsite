@@ -1,13 +1,12 @@
 {% extends 'base.twig' %}
 {% block main %}
-<div class="legal">
-  <div class="wrap">
-    <h1>{{ doc.title }}</h1>
-    <p class="legal-meta">Last updated: {{ updated }}</p>
-    {% include 'legal/' ~ page ~ '.twig' %}
-    <nav class="legal-nav" aria-label="Legal pages">
-      <a href="/privacy">Privacy Policy</a><a href="/cookies">Cookie Policy</a><a href="/terms">Terms of Use</a>
-    </nav>
-  </div>
-</div>
+<article class="section legal">
+  <p class="eyebrow">Nexova / Website policies</p>
+  <h1>{{ doc.title }}</h1>
+  <p class="legal-meta">Last updated: {{ updated }}</p>
+  {% include 'legal/' ~ page ~ '.twig' %}
+  <nav class="legal-nav" aria-label="Legal pages">
+    <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/cookies">Cookie Policy</a><a href="/disclaimer">Website Disclaimer</a>
+  </nav>
+</article>
 {% endblock %}

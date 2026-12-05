@@ -78,7 +78,7 @@ $app->get('/', [App\Controllers\SiteController::class, 'home']);
 $app->get('/industries/{slug:[a-z0-9-]+}', [App\Controllers\SiteController::class, 'industry']);
 $app->get('/sitemap.xml', [App\Controllers\SiteController::class, 'sitemap']);
 $app->get('/robots.txt', [App\Controllers\SiteController::class, 'robots']);
-$app->get('/{page:privacy|cookies|terms}', [App\Controllers\SiteController::class, 'legal']);
+$app->get('/{page:privacy|cookies|terms|disclaimer}', [App\Controllers\SiteController::class, 'legal']);
 $app->get('/uploads/{file}', [App\Controllers\SiteController::class, 'upload']);
 $app->post('/contact', [App\Controllers\ContactController::class, 'submit']);
 

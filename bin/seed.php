@@ -13,17 +13,12 @@ $put = $pdo->prepare('INSERT INTO settings (key,value) VALUES (?,?) ON CONFLICT(
 $fill = $pdo->prepare('INSERT OR IGNORE INTO settings (key,value) VALUES (?,?)');
 
 // Copy revision: bump when the seeded wording is rewritten. Existing databases get the new copy once,
-// industries and steps are reseeded too, and CMS edits made after that are never touched again.
-const COPY_REV = '4';
+// industries, steps and capabilities (ai_services) are reseeded too, and CMS edits made after that are never touched again.
+const COPY_REV = '5';
 $rev = $pdo->query("SELECT value FROM settings WHERE key='copy_rev'")->fetchColumn();
 $empty = (int) $pdo->query('SELECT COUNT(*) FROM industries')->fetchColumn() === 0;
 
 foreach ($settings as $k => $v) { $fill->execute([$k, $v]); } // new keys appear without touching edited ones
-if ((int) $pdo->query('SELECT COUNT(*) FROM ai_services')->fetchColumn() === 0) {
-    $ai = $pdo->prepare('INSERT INTO ai_services (title,body,outcome,sort) VALUES (?,?,?,?)');
-    foreach ($c['ai_services'] as $x) { $ai->execute([$x['title'], $x['body'], $x['outcome'], $x['sort']]); }
-    echo "Seeded " . count($c['ai_services']) . " AI services.\n";
-}
 if (!$force && $rev === COPY_REV && !$empty) {
     echo "Already seeded (use --force to wipe and reseed).\n";
     exit(0);
@@ -33,6 +28,9 @@ if ($force || $empty || $rev !== COPY_REV) {
     $pdo->exec('DELETE FROM industries');
     $i = $pdo->prepare('INSERT INTO industries (title,body,solution,outcome,sort) VALUES (?,?,?,?,?)');
     foreach ($c['industries'] as $x) { $i->execute([$x['title'], $x['body'], $x['solution'], $x['outcome'], $x['sort']]); }
+    $pdo->exec('DELETE FROM ai_services');
+    $ai = $pdo->prepare('INSERT INTO ai_services (title,body,outcome,sort) VALUES (?,?,?,?)');
+    foreach ($c['ai_services'] as $x) { $ai->execute([$x['title'], $x['body'], $x['outcome'], $x['sort']]); }
 }
 if ($force || $rev !== COPY_REV) {
     $pdo->exec('DELETE FROM process_steps');
@@ -44,4 +42,4 @@ if ($force || $rev !== COPY_REV) {
 }
 $put->execute(['copy_rev', COPY_REV]);
 $pdo->commit();
-echo "Seeded: " . count($c['industries']) . " industries, " . count($c['steps']) . " steps, copy rev " . COPY_REV . ".\n";
+echo "Seeded: " . count($c['industries']) . " industries, " . count($c['ai_services']) . " capabilities, " . count($c['steps']) . " steps, copy rev " . COPY_REV . ".\n";
