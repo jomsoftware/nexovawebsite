@@ -28,7 +28,17 @@ final class SiteController
 
     private static function ld(array $data): string
     {
-        return json_encode($data + ['@context' => 'https://schema.org'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+        $strip = function (array $a) use (&$strip): array {
+            foreach ($a as $k => $v) {
+                if ($v === null) {
+                    unset($a[$k]);
+                } elseif (is_array($v)) {
+                    $a[$k] = $strip($v);
+                }
+            }
+            return $a;
+        };
+        return json_encode($strip($data) + ['@context' => 'https://schema.org'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
     }
 
     /** Variables every public page needs. */
