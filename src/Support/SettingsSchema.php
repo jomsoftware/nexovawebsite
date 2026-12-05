@@ -61,7 +61,7 @@ final class SettingsSchema
                 'contact_title' => ['Heading', 'text'],
                 'contact_lede' => ['Intro text', 'textarea'],
                 'contact_email' => ['Email', 'text'],
-                'contact_phone' => ['Phone', 'text'],
+                'contact_phone' => ['Phone (leave empty to hide)', 'text'],
                 'contact_office' => ['Location', 'text'],
             ],
         ];

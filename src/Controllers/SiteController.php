@@ -54,12 +54,12 @@ final class SiteController
         return [
             '@type' => 'ProfessionalService', '@id' => $base . '/#org', 'name' => 'Nexova', 'url' => $base . '/',
             'logo' => $base . '/assets/logo.png', 'image' => $base . '/assets/og.jpg',
-            'email' => $s['contact_email'] ?? null, 'telephone' => $s['contact_phone'] ?? null,
+            'email' => $s['contact_email'] ?? null, 'telephone' => ($s['contact_phone'] ?? '') ?: null,
             'description' => $s['seo_description'] ?? '', 'areaServed' => ['@type' => 'Country', 'name' => 'Philippines'],
             'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'PH'],
             'contactPoint' => [
                 '@type' => 'ContactPoint', 'contactType' => 'sales', 'email' => $s['contact_email'] ?? null,
-                'telephone' => $s['contact_phone'] ?? null, 'areaServed' => 'PH', 'availableLanguage' => ['en', 'fil'],
+                'telephone' => ($s['contact_phone'] ?? '') ?: null, 'areaServed' => 'PH', 'availableLanguage' => ['en', 'fil'],
             ],
             'knowsAbout' => array_merge(['Agentic AI', 'Intelligent automation'], array_column($this->content->aiServices(), 'title')),
             'hasOfferCatalog' => [
